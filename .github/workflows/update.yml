@@ -1,9 +1,10 @@
-# Refreshes the headlines, meetings and contracts every hour. Vercel republishes the site after each change.
+# Checks for new meetings and contracts once a day, and saves the headlines as a backup for the live ones.
+# Vercel republishes the site after each change.
 name: Update the site
 
 on:
   schedule:
-    - cron: "17 * * * *" # 17 minutes past each hour; GitHub can run it late
+    - cron: "17 10 * * *" # early each morning in Macon; GitHub can run it late
   workflow_dispatch: # adds a "Run workflow" button
 
 permissions:

@@ -69,7 +69,7 @@ PAGES = {
 <h2>Crime map: waiting on official data</h2>
 <p>This site doesn't have a map of thefts and violent crimes yet. We found no current official source for them: the newest crime report on the Bibb County Sheriff's Office website is from June 2024. A map built from news reports would miss most thefts and could make neighborhoods look safer or more dangerous than they are. Until official data is available, crime stories are under <a href="index.html#crime">Crime and safety</a>.</p>
 <h2>Headlines</h2>
-<p>Headlines come from each outlet's public feed, with a short excerpt and a link to the original. Stories that appear to cover the same event are grouped automatically, so mistakes are possible. Stories stay for two weeks.</p>
+<p>Headlines come from each outlet's public feed, checked again when you visit if the last check was more than about 10 minutes ago. Each has a short excerpt and a link to the original. Stories that appear to cover the same event are grouped automatically, so mistakes are possible. Stories stay for two weeks.</p>
 <div id="outlets"></div>
 <p>The Telegraph and Macon Newsroom aren't included because we couldn't read their feeds.</p>
 <h2>Meetings</h2>

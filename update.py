@@ -38,9 +38,10 @@ def _load(path, otherwise):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else otherwise
 
 
-def news(out=DATA, sources=news_rules.SOURCES, get=web.get, now=None):
+def collect(saved, sources=news_rules.SOURCES, get=web.get, now=None):
+    """The saved stories plus whatever the outlets have now."""
     now = now or _now()
-    stories = {s["link"]: s for g in _load(out / "news.json", {"groups": []})["groups"] for s in g["stories"]}
+    stories = {s["link"]: s for g in saved["groups"] for s in g["stories"]}
 
     def read(source):
         name, url = source
@@ -59,8 +60,13 @@ def news(out=DATA, sources=news_rules.SOURCES, get=web.get, now=None):
     oldest = (datetime.fromisoformat(now) - timedelta(days=KEEP_DAYS)).isoformat()
     current = [s for s in stories.values() if s["area"] and s["published"] >= oldest]
     status = [dict(name=name, ok=ok, stories=sum(s["source"] == name for s in current)) for name, _, ok in results]
-    _save(out, "news.json", dict(updated=now, sources=status, groups=news_rules.group(current)))
-    print(f"Headlines: {len(current)} stories from {sum(ok for *_, ok in results)} of {len(results)} outlets")
+    return dict(updated=now, sources=status, groups=news_rules.group(current))
+
+
+def news(out=DATA, sources=news_rules.SOURCES, get=web.get, now=None):
+    found = collect(_load(out / "news.json", {"groups": []}), sources, get, now)
+    _save(out, "news.json", found)
+    print(f"Headlines: {sum(s['stories'] for s in found['sources'])} stories from {sum(s['ok'] for s in found['sources'])} of {len(sources)} outlets")
 
 
 def meetings(out=DATA, cache=CACHE, summaries=None, now=None, events=meeting_rules.fetch_events, packet=meeting_rules.fetch_packet):

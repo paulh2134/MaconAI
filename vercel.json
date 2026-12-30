@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "functions": {
+    "api/news.py": {
+      "maxDuration": 30,
+      "includeFiles": "site/data/news.json",
+      "excludeFiles": "{tests/**,cache/**,content/**,site/data/crashes*.json}"
+    }
+  }
 }

@@ -19,6 +19,14 @@ export async function load(name) {
   if (!response.ok) throw new Error(`${name}: ${response.status}`);
   return response.json();
 }
+// Ask the outlets now; if that is slow or fails, use the headlines saved with the site.
+export async function loadNews() {
+  try {
+    const response = await fetch("api/news", { signal: AbortSignal.timeout(9000) });
+    if (response.ok) return await response.json();
+  } catch { /* fall through to the saved copy */ }
+  return load("news");
+}
 export function problem(place, what) {
   place.replaceChildren(el("p", { class: "empty" }, `${what} couldn't be loaded. Check your connection and reload the page.`));
 }

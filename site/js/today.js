@@ -1,4 +1,4 @@
-import { $, ago, clock, day, el, link, load, matches, number, problem } from "./common.js";
+import { $, ago, clock, day, el, link, load, loadNews, matches, number, problem } from "./common.js";
 
 const STEP = 15;
 let groups = [], show = "macon", limit = STEP;
@@ -69,7 +69,8 @@ $("more").addEventListener("click", () => {
   $("news").querySelectorAll("h3 a")[first]?.focus();
 });
 
-load("news").then((data) => {
+$("news").append(el("p", { class: "quiet" }, "Checking the local outlets for the latest stories…"));
+loadNews().then((data) => {
   groups = data.groups;
   $("news-updated").textContent = `Updated ${ago(data.updated)}`;
   choose(location.hash === "#crime" ? "crime" : "macon");

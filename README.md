@@ -6,7 +6,7 @@ A website that puts Macon, Georgia's local headlines, commission meetings, count
 
     python3 serve.py
 
-Then open http://localhost:8000. While it runs, headlines refresh every 15 minutes and meetings every 6 hours. It needs Python 3.9 or newer and nothing else.
+Then open http://localhost:8000. Headlines are fetched each time you load the page. It needs Python 3.9 or newer and nothing else.
 
 ## What's where
 
@@ -15,6 +15,7 @@ Then open http://localhost:8000. While it runs, headlines refresh every 15 minut
 | `site/` | The website. `site/data/` is written by the update program |
 | `build_pages.py` | The words and layout of each page |
 | `collector/` | Reads feeds, agendas, minutes and crash files |
+| `api/news.py` | Fetches live headlines when someone visits; Vercel reuses each answer for 10 minutes |
 | `cache/` | Agenda items and minutes already read, so the county isn't asked twice |
 | `content/summaries.json` | AI summaries of meetings, added by hand for now |
 | `update.py` | Refreshes the data once |
@@ -27,16 +28,16 @@ Then open http://localhost:8000. While it runs, headlines refresh every 15 minut
 
 ## Put it online
 
-The site is served by Vercel. GitHub holds the files and refreshes the data every hour (`.github/workflows/update.yml`).
+The site is served by Vercel. GitHub holds the files and checks for new meetings and contracts once a day (`.github/workflows/update.yml`).
 
 1. **GitHub Desktop:** install it from [desktop.github.com](https://desktop.github.com) and sign in. In Settings > Git, choose the email ending in `noreply.github.com`, because the email you pick is visible to the public.
 2. **Add the project:** choose File > Add Local Repository and pick this folder. Commit all the files, then choose Publish repository. Untick "Keep this code private": scheduled updates are free for public repositories, and Vercel's free plan may refuse automatic updates from a private one.
 3. **Vercel:** sign in at [vercel.com](https://vercel.com) with GitHub, choose Add New > Project, and import the repository. Choose Deploy without changing any settings: `vercel.json` tells Vercel to publish only the `site` folder. This makes the site public.
-4. **First update:** on GitHub, open Actions > Update the site > Run workflow. When it finishes, check that Vercel shows a new deployment and that the site says it was just updated.
+4. **First update:** on GitHub, open Actions > Update the site > Run workflow. When it finishes, check that Vercel shows a new deployment that is marked as coming from "Update site data".
 
 If an update fails, GitHub emails you and the site keeps its last good data. An outlet that can't be read shows "Couldn't be read" on the About page.
 
-Before editing the site on your computer, choose Pull origin in GitHub Desktop. If running the site locally has changed files in `site/data` or `cache`, discard those changes first.
+Before editing the site on your computer, choose Pull origin in GitHub Desktop. If running `update.py` has changed files in `site/data` or `cache`, discard those changes first.
 
 ## Known gaps
 
