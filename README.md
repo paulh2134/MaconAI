@@ -31,7 +31,7 @@ The site is served by Vercel. GitHub holds the files and refreshes the data ever
 
 1. **GitHub Desktop:** install it from [desktop.github.com](https://desktop.github.com) and sign in. In Settings > Git, choose the email ending in `noreply.github.com`, because the email you pick is visible to the public.
 2. **Add the project:** choose File > Add Local Repository and pick this folder. Commit all the files, then choose Publish repository. Untick "Keep this code private": scheduled updates are free for public repositories, and Vercel's free plan may refuse automatic updates from a private one.
-3. **Vercel:** sign in at [vercel.com](https://vercel.com) with GitHub, choose Add New > Project, and import the repository. Set **Root Directory** to `site`, leave Framework Preset as Other, and choose Deploy. This makes the site public.
+3. **Vercel:** sign in at [vercel.com](https://vercel.com) with GitHub, choose Add New > Project, and import the repository. Choose Deploy without changing any settings: `vercel.json` tells Vercel to publish only the `site` folder. This makes the site public.
 4. **First update:** on GitHub, open Actions > Update the site > Run workflow. When it finishes, check that Vercel shows a new deployment and that the site says it was just updated.
 
 If an update fails, GitHub emails you and the site keeps its last good data. An outlet that can't be read shows "Couldn't be read" on the About page.
