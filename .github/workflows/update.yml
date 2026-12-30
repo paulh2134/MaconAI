@@ -1,0 +1,41 @@
+# Refreshes the headlines, meetings and contracts every hour. Vercel republishes the site after each change.
+name: Update the site
+
+on:
+  schedule:
+    - cron: "17 * * * *" # 17 minutes past each hour; GitHub can run it late
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the code
+        run: python3 -m unittest discover -s tests
+
+      - name: Headlines
+        run: python3 update.py news
+
+      - name: Meetings and contracts
+        if: success() || failure() # still try these if headlines failed
+        run: python3 update.py meetings
+
+      - name: Save what changed
+        if: success() || failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data cache
+          git diff --cached --quiet && exit 0
+          git commit -m "Update site data"
+          git pull --rebase
+          git push

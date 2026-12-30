@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crashes | Macon Daybook</title>
+<meta name="description" content="Where car crashes happen in Macon-Bibb County, and how many.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b4f45'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="index.html">Macon Daybook</a><nav aria-label="Main"><a href="index.html">Today</a><a href="meetings.html">Meetings</a><a href="contracts.html">Contracts</a><a href="crashes.html" aria-current=page>Crashes</a><a href="about.html">About</a></nav></div></header>
+<main id="main" class="wrap">
+<h1>Car crashes</h1>
+<p class="lead">State records for Bibb County from January 1, 2021 through December 31, 2025. The state has not published 2026 yet.</p>
+<div class="controls" id="filters">
+ <label><span>Period</span><select id="period"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="all">All five years</option><option value="custom">Custom dates</option></select></label>
+ <label><span>From</span><input type="date" id="from" min="2021-01-01" max="2025-12-31"></label>
+ <label><span>To</span><input type="date" id="to" min="2021-01-01" max="2025-12-31"></label>
+ <label><span>Severity</span><select id="severity"><option value="all">All crashes</option><option value="injury">Any injury or death</option><option value="serious">Serious injury or death</option><option value="fatal">Deaths only</option></select></label>
+</div>
+<div class="figures" role="status"><p><strong class="figure" id="n-all">–</strong> <span id="n-label">crashes</span></p><p><strong class="figure" id="n-dead">–</strong> people killed</p><p><strong class="figure" id="n-day">–</strong> <span id="n-rate">a day on average</span></p></div>
+<div id="map" aria-label="Map of crash locations"></div>
+<p class="quiet">Numbers show how many crashes happened nearby. Select one to zoom in. Zoomed all the way in, a spot lists its most recent crashes.</p>
+<div class="pair">
+ <section><h2 id="chart-title">Crashes by month</h2><div id="chart"></div><details><summary>Show these numbers as a table</summary><table id="chart-table"><thead><tr><th scope="col">Period</th><th scope="col" class="num">Crashes</th></tr></thead><tbody></tbody></table></details></section>
+ <section><h2>Where they happen most</h2><ol id="places" class="ranked"></ol></section>
+</div>
+<noscript><p>This site needs JavaScript to show its data.</p></noscript>
+</main>
+<footer><div class="wrap"><p>Public information about Macon, Georgia, in one place. <a href="about.html">Where it comes from</a></p></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script><script type="module" src="js/crashes.js"></script>
+</body>
+</html>

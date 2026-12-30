@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Write the five pages, which share one header and footer.  Run after editing a page below."""
+from pathlib import Path
+
+NAME = "Macon Daybook"
+PAGES = {
+ "index": ("Today", "Local headlines, commission decisions, contracts and crash data for Macon, Georgia.", """
+<h1 class="sr">Today in Macon</h1>
+<div class="columns">
+ <section aria-labelledby="h-news">
+  <div class="bar"><h2 id="h-news">Headlines</h2><p class="quiet" id="news-updated" role="status"></p></div>
+  <div class="controls">
+   <div class="segments" role="group" aria-label="Which stories">
+    <button data-show="macon" aria-pressed="true">Macon-Bibb</button><button data-show="crime" aria-pressed="false">Crime and safety</button><button data-show="all" aria-pressed="false">All Central Georgia</button>
+   </div>
+   <label class="search"><span class="sr">Search headlines</span><input type="search" id="news-search" placeholder="Search headlines"></label>
+  </div>
+  <ol id="news" class="stories"></ol>
+  <button id="more" class="button" hidden>Show more headlines</button>
+ </section>
+ <aside>
+  <section id="next" class="next" hidden></section>
+  <section aria-labelledby="h-hall"><h2 id="h-hall">From City Hall</h2><div id="latest"></div></section>
+  <section aria-labelledby="h-contracts"><h2 id="h-contracts">Newest approved contracts</h2><ul id="newest" class="rows"></ul><p><a href="contracts.html">Search all contracts</a></p></section>
+  <section aria-labelledby="h-crash"><h2 id="h-crash">Car crashes</h2><p id="crash-year"></p><p><a href="crashes.html">See the crash map</a></p></section>
+ </aside>
+</div>""", ["today"]),
+ "meetings": ("Meetings", "What the Macon-Bibb County Commission decided, in plain English.", """
+<h1>Commission meetings</h1>
+<p class="lead">The Macon-Bibb County Commission is Macon's city council and county commission in one. Here is what it voted on, with links to the official record.</p>
+<label class="search wide"><span>Search every agenda since August 2025</span><input type="search" id="q" placeholder="Try “arena” or “Gray Highway”"></label>
+<p class="quiet" id="count" role="status"></p>
+<div id="meetings"></div>""", ["meetings"]),
+ "contracts": ("Contracts", "Which companies have contracts with Macon-Bibb County, for how much, and for what.", """
+<h1>Who the county pays</h1>
+<p class="lead">Contracts, grants and purchase orders that went before the commission since August 2025.</p>
+<div class="controls">
+ <label class="search"><span>Search</span><input type="search" id="q" placeholder="Company or project, such as “paving”"></label>
+ <label><span>Who</span><select id="type"><option value="company">Private companies</option><option value="nonprofit">Nonprofits and grants</option><option value="government">Government agencies</option><option value="">Everyone</option></select></label>
+ <label><span>Vote</span><select id="status"><option value="">Any status</option><option value="approved">Approved</option><option value="unconfirmed">Not confirmed</option><option value="upcoming">Upcoming</option></select></label>
+ <label><span>Sort by</span><select id="sort"><option value="date">Newest</option><option value="amount">Largest amount</option><option value="vendor">Name, A to Z</option></select></label>
+</div>
+<p class="quiet" id="count" role="status"></p>
+<table class="contracts"><thead><tr><th scope="col">Who</th><th scope="col">What for</th><th scope="col" class="num">Amount</th><th scope="col">Vote</th></tr></thead><tbody id="rows"></tbody></table>
+<section class="notes"><h2>Reading this list</h2>
+<ul><li><strong>It isn't every contract.</strong> Purchases that never go to a commission vote don't appear here.</li>
+<li><strong>“Not confirmed” doesn't mean rejected.</strong> It means the minutes couldn't be read by computer, aren't posted yet, or show a different amount.</li>
+<li><strong>Amounts can't be added up.</strong> Some are monthly, some are upper limits, and some are changes to earlier contracts.</li></ul></section>""", ["contracts"]),
+ "crashes": ("Crashes", "Where car crashes happen in Macon-Bibb County, and how many.", """
+<h1>Car crashes</h1>
+<p class="lead">State records for Bibb County from January 1, 2021 through December 31, 2025. The state has not published 2026 yet.</p>
+<div class="controls" id="filters">
+ <label><span>Period</span><select id="period"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="all">All five years</option><option value="custom">Custom dates</option></select></label>
+ <label><span>From</span><input type="date" id="from" min="2021-01-01" max="2025-12-31"></label>
+ <label><span>To</span><input type="date" id="to" min="2021-01-01" max="2025-12-31"></label>
+ <label><span>Severity</span><select id="severity"><option value="all">All crashes</option><option value="injury">Any injury or death</option><option value="serious">Serious injury or death</option><option value="fatal">Deaths only</option></select></label>
+</div>
+<div class="figures" role="status"><p><strong class="figure" id="n-all">–</strong> <span id="n-label">crashes</span></p><p><strong class="figure" id="n-dead">–</strong> people killed</p><p><strong class="figure" id="n-day">–</strong> <span id="n-rate">a day on average</span></p></div>
+<div id="map" aria-label="Map of crash locations"></div>
+<p class="quiet">Numbers show how many crashes happened nearby. Select one to zoom in. Zoomed all the way in, a spot lists its most recent crashes.</p>
+<div class="pair">
+ <section><h2 id="chart-title">Crashes by month</h2><div id="chart"></div><details><summary>Show these numbers as a table</summary><table id="chart-table"><thead><tr><th scope="col">Period</th><th scope="col" class="num">Crashes</th></tr></thead><tbody></tbody></table></details></section>
+ <section><h2>Where they happen most</h2><ol id="places" class="ranked"></ol></section>
+</div>""", ["crashes"]),
+ "about": ("About the data", "Where the information on this site comes from, and what is missing.", """
+<h1>About the data</h1>
+<div class="prose">
+<h2>Crime map: waiting on official data</h2>
+<p>This site doesn't have a map of thefts and violent crimes yet. We found no current official source for them: the newest crime report on the Bibb County Sheriff's Office website is from June 2024. A map built from news reports would miss most thefts and could make neighborhoods look safer or more dangerous than they are. Until official data is available, crime stories are under <a href="index.html#crime">Crime and safety</a>.</p>
+<h2>Headlines</h2>
+<p>Headlines come from each outlet's public feed, with a short excerpt and a link to the original. Stories that appear to cover the same event are grouped automatically, so mistakes are possible. Stories stay for two weeks.</p>
+<div id="outlets"></div>
+<p>The Telegraph and Macon Newsroom aren't included because we couldn't read their feeds.</p>
+<h2>Meetings</h2>
+<p>Agendas and minutes come from the <a href="https://maconbibbcoga.portal.civicclerk.com">county's meeting portal</a>. Summaries marked “AI summary” were written by AI from those documents and may contain mistakes. Check the official record before relying on one.</p>
+<h2>Contracts</h2>
+<p>Names, amounts and purposes are pulled automatically from agenda wording. A contract is marked approved only when readable minutes show the same name and amount in a vote that passed. Some minutes are posted as scanned images, which can't be checked this way.</p>
+<h2>Crashes</h2>
+<p>Crash records come from the <a href="https://gdot.aashtowaresafety.net/crash-data-dashboard">Georgia Department of Transportation's crash dashboard</a>. They cover crashes reported by law enforcement, and locations are approximate.</p>
+<p class="quiet">Macon Daybook is an independent project. It isn't run by Macon-Bibb County or any news outlet listed here.</p>
+</div>""", ["about"]),
+}
+NAV = [("index", "Today"), ("meetings", "Meetings"), ("contracts", "Contracts"), ("crashes", "Crashes"), ("about", "About")]
+LEAFLET = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">',
+           '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>')
+
+for page, (title, about, body, scripts) in PAGES.items():
+    nav = "".join(f'<a href="{p}.html"{" aria-current=page" if p == page else ""}>{t}</a>' for p, t in NAV)
+    css, js = LEAFLET if page == "crashes" else ("", "")
+    js += "".join(f'<script type="module" src="js/{s}.js"></script>' for s in scripts)
+    Path(__file__).with_name("site").joinpath(page + ".html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | {NAME}</title>
+<meta name="description" content="{about}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b4f45'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+{css}<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="index.html">{NAME}</a><nav aria-label="Main">{nav}</nav></div></header>
+<main id="main" class="wrap">{body}
+<noscript><p>This site needs JavaScript to show its data.</p></noscript>
+</main>
+<footer><div class="wrap"><p>Public information about Macon, Georgia, in one place. <a href="about.html">Where it comes from</a></p></div></footer>
+{js}
+</body>
+</html>
+""", encoding="utf-8")
+print("Wrote", len(PAGES), "pages")

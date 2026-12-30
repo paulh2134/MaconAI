@@ -1,0 +1,39 @@
+// Small helpers shared by every page. Outside text is only ever added as text, never as HTML.
+export function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (value === null || value === undefined || value === false) continue;
+    if (name === "class") node.className = value;
+    else if (name.startsWith("on")) node.addEventListener(name.slice(2), value);
+    else node.setAttribute(name, value === true ? "" : value);
+  }
+  node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+export const $ = (id) => document.getElementById(id);
+export const number = (n) => n.toLocaleString("en-US");
+export const link = (href, text, props = {}) => el("a", { href: /^https?:\/\//.test(href) || !href.includes(":") ? href : "#", ...props }, text);
+
+export async function load(name) {
+  const response = await fetch(`data/${name}.json`, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+  return response.json();
+}
+export function problem(place, what) {
+  place.replaceChildren(el("p", { class: "empty" }, `${what} couldn't be loaded. Check your connection and reload the page.`));
+}
+export function day(iso, options = { month: "long", day: "numeric", year: "numeric" }) {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+}
+export function clock(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+export function ago(iso) {
+  const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (minutes < 60) return minutes < 2 ? "just now" : `${minutes} minutes ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+}
+export const matches = (text, query) => query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.toLowerCase().includes(word));

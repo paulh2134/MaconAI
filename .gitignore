@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+.claude/
+.vercel/
+*.new
+# whole county packets can hold private details; only the trimmed .json copies are kept
+cache/*.txt

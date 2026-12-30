@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts | Macon Daybook</title>
+<meta name="description" content="Which companies have contracts with Macon-Bibb County, for how much, and for what.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b4f45'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="index.html">Macon Daybook</a><nav aria-label="Main"><a href="index.html">Today</a><a href="meetings.html">Meetings</a><a href="contracts.html" aria-current=page>Contracts</a><a href="crashes.html">Crashes</a><a href="about.html">About</a></nav></div></header>
+<main id="main" class="wrap">
+<h1>Who the county pays</h1>
+<p class="lead">Contracts, grants and purchase orders that went before the commission since August 2025.</p>
+<div class="controls">
+ <label class="search"><span>Search</span><input type="search" id="q" placeholder="Company or project, such as “paving”"></label>
+ <label><span>Who</span><select id="type"><option value="company">Private companies</option><option value="nonprofit">Nonprofits and grants</option><option value="government">Government agencies</option><option value="">Everyone</option></select></label>
+ <label><span>Vote</span><select id="status"><option value="">Any status</option><option value="approved">Approved</option><option value="unconfirmed">Not confirmed</option><option value="upcoming">Upcoming</option></select></label>
+ <label><span>Sort by</span><select id="sort"><option value="date">Newest</option><option value="amount">Largest amount</option><option value="vendor">Name, A to Z</option></select></label>
+</div>
+<p class="quiet" id="count" role="status"></p>
+<table class="contracts"><thead><tr><th scope="col">Who</th><th scope="col">What for</th><th scope="col" class="num">Amount</th><th scope="col">Vote</th></tr></thead><tbody id="rows"></tbody></table>
+<section class="notes"><h2>Reading this list</h2>
+<ul><li><strong>It isn't every contract.</strong> Purchases that never go to a commission vote don't appear here.</li>
+<li><strong>“Not confirmed” doesn't mean rejected.</strong> It means the minutes couldn't be read by computer, aren't posted yet, or show a different amount.</li>
+<li><strong>Amounts can't be added up.</strong> Some are monthly, some are upper limits, and some are changes to earlier contracts.</li></ul></section>
+<noscript><p>This site needs JavaScript to show its data.</p></noscript>
+</main>
+<footer><div class="wrap"><p>Public information about Macon, Georgia, in one place. <a href="about.html">Where it comes from</a></p></div></footer>
+<script type="module" src="js/contracts.js"></script>
+</body>
+</html>
