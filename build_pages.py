@@ -8,15 +8,16 @@ PAGES = {
 <h1 class="sr">Today in Macon</h1>
 <div class="columns">
  <section aria-labelledby="h-news">
-  <div class="bar"><h2 id="h-news">Headlines</h2><p class="quiet" id="news-updated" role="status"></p></div>
+  <h2 id="h-news" class="sr">Headlines</h2>
   <div class="controls">
    <div class="segments" role="group" aria-label="Which stories">
     <button data-show="macon" aria-pressed="true">Macon-Bibb</button><button data-show="crime" aria-pressed="false">Crime and safety</button><button data-show="all" aria-pressed="false">All Central Georgia</button>
    </div>
    <label class="search"><span class="sr">Search headlines</span><input type="search" id="news-search" placeholder="Search headlines"></label>
   </div>
-  <ol id="news" class="stories"></ol>
+  <div id="news"></div>
   <button id="more" class="button" hidden>Show more headlines</button>
+  <p class="quiet" id="news-updated" role="status" style="margin-top:1.2rem"></p>
  </section>
  <aside>
   <section id="next" class="next" hidden></section>
@@ -94,15 +95,16 @@ for page, (title, about, body, scripts) in PAGES.items():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | {NAME}</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="{about}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b4f45'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141414'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='white' stroke-width='4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Libre+Franklin:wght@400..700&display=swap">
 {css}<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="name" href="index.html">{NAME}</a><nav aria-label="Main">{nav}</nav></div></header>
+<header><div class="wrap"><a class="name" href="index.html">{NAME}</a><p id="date"></p><nav aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{body}
 <noscript><p>This site needs JavaScript to show its data.</p></noscript>
 </main>
