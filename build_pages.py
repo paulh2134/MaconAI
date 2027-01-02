@@ -36,13 +36,17 @@ PAGES = {
  "contracts": ("Contracts", "Which companies have contracts with Macon-Bibb County, for how much, and for what.", """
 <h1>Who the county pays</h1>
 <p class="lead">Contracts, grants and purchase orders that went before the commission since August 2025.</p>
+<form class="finder" id="finder" role="search">
+ <label for="q">Search contracts</label>
+ <div><input type="search" id="q" name="q" placeholder="Company, project or amount" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></div>
+ <p class="quiet">Try <button type="button" class="link">paving</button>, <button type="button" class="link">trash</button>, <button type="button" class="link">parks</button>, <button type="button" class="link">software</button> or <button type="button" class="link">legal</button></p>
+</form>
 <div class="controls">
- <label class="search"><span>Search</span><input type="search" id="q" placeholder="Company or project, such as “paving”"></label>
  <label><span>Who</span><select id="type"><option value="company">Private companies</option><option value="nonprofit">Nonprofits and grants</option><option value="government">Government agencies</option><option value="">Everyone</option></select></label>
  <label><span>Vote</span><select id="status"><option value="">Any status</option><option value="approved">Approved</option><option value="unconfirmed">Not confirmed</option><option value="upcoming">Upcoming</option></select></label>
  <label><span>Sort by</span><select id="sort"><option value="date">Newest</option><option value="amount">Largest amount</option><option value="vendor">Name, A to Z</option></select></label>
 </div>
-<p class="quiet" id="count" role="status"></p>
+<div class="found" role="status"><p class="quiet" id="count"></p><p id="more" hidden></p></div>
 <table class="contracts"><thead><tr><th scope="col">Who</th><th scope="col">What for</th><th scope="col" class="num">Amount</th><th scope="col">Vote</th></tr></thead><tbody id="rows"></tbody></table>
 <section class="notes"><h2>Reading this list</h2>
 <ul><li><strong>It isn't every contract.</strong> Purchases that never go to a commission vote don't appear here.</li>

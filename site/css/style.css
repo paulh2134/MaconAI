@@ -37,6 +37,9 @@ p{margin:0 0 .8rem}
 .search{flex:1 1 14rem}.search.wide{max-width:32rem;margin-bottom:1rem}
 input,select{font:400 1rem var(--sans);color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;padding:.4rem .6rem;height:2.75rem;width:100%}
 input::placeholder{color:var(--soft)}
+.finder{margin:0 0 1.3rem}.finder label{display:block;font:500 1.35rem/1.2 var(--serif);margin-bottom:.45rem}.finder div{display:flex;max-width:44rem}
+.finder input{flex:1;min-width:0;height:3.25rem;font-size:1.1rem;padding-inline:.9rem;border-right:0}.finder [type=submit]{font:600 1rem var(--sans);color:#fff;background:var(--ink);border:1px solid var(--ink);padding:0 1.5rem;cursor:pointer}.finder [type=submit]:hover{background:var(--red);border-color:var(--red)}
+.finder p{margin:.55rem 0 0}.finder .link,.found .link{font:inherit;color:var(--ink)}.found{margin-bottom:.9rem}.found p{margin:0 0 .3rem}mark{background:#f8e7a6;color:inherit}
 .segments{display:flex;gap:1.3rem;flex:none}
 .segments button{font:500 1rem var(--sans);color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;padding:.5rem 0 .35rem;min-height:2.75rem;cursor:pointer;white-space:nowrap}
 .segments button:hover{color:var(--ink)}.segments button[aria-pressed=true]{color:var(--ink);border-color:var(--red);font-weight:700}
