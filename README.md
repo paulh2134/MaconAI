@@ -23,6 +23,7 @@ Then open http://localhost:8000. Headlines are fetched each time you load the pa
 
 ## Updating by hand
 
+- **Taxes:** edit the `taxes` page in `build_pages.py`, change the two "checked January 1, 2027" dates there, then run `python3 build_pages.py` and the tests, which check that the figures add up. Update it after the March 16, 2027 vote, each September when property tax rates are set, and each January.
 - **Crashes:** open the [state dashboard](https://gdot.aashtowaresafety.net/crash-data-dashboard), choose Bibb under County, open Raw Data, and select Download. Then run `python3 update.py crashes FILE.csv`. If a new year appears, also update the years in the `crashes` page in `build_pages.py`.
 - **Meeting summaries:** new meetings show their full agenda automatically. To add a summary, add an entry for the date in `content/summaries.json` and run `python3 update.py meetings`. If it was written from the agenda before the vote, include `"from": "agenda"`.
 
