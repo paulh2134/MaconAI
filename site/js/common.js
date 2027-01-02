@@ -47,3 +47,10 @@ export function ago(iso) {
 export const matches = (text, query) => query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.toLowerCase().includes(word));
 
 $("date").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+
+// Hand-written dates: stop announcing what is over, and mark deadlines that have passed.
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+for (const notice of document.querySelectorAll("[data-until]")) notice.hidden = notice.dataset.until < today;
+for (const row of document.querySelectorAll("[data-day]")) {
+  if (row.dataset.day < today) { row.classList.add("past"); row.lastElementChild.append(" (passed)"); }
+}

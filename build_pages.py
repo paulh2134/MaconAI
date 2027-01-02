@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the six pages, which share one header and footer.  Run after editing a page below."""
+"""Write the seven pages, which share one header and footer.  Run after editing a page below."""
 from pathlib import Path
 
 NAME = "Macon Daybook"
@@ -21,6 +21,7 @@ PAGES = {
  </section>
  <aside>
   <section id="next" class="next" hidden></section>
+  <section class="next" data-until="2027-03-16"><h2>Next election</h2><p><strong>Tuesday, March 16</strong></p><p>Sales tax vote. Register by February 16.</p><p><a href="elections.html">See dates and deadlines</a></p></section>
   <section aria-labelledby="h-hall"><h2 id="h-hall">From City Hall</h2><div id="latest"></div></section>
   <section aria-labelledby="h-contracts"><h2 id="h-contracts">Newest approved contracts</h2><ul id="newest" class="rows"></ul><p><a href="contracts.html">Search all contracts</a></p></section>
   <section aria-labelledby="h-crash"><h2 id="h-crash">Car crashes</h2><p id="crash-year"></p><p><a href="crashes.html">See the crash map</a></p></section>
@@ -68,7 +69,7 @@ PAGES = {
 <p class="lead">What you pay in Macon-Bibb County, who sets it, and where the money goes. There is one local government here, so there is no separate city tax.</p>
 <p class="quiet">Rates checked January 1, 2027. This page is updated by hand, so follow the source links before making a decision.</p>
 <section class="tax vote"><h2>A tax vote is set for March 16, 2027</h2>
-<p>Voters will decide whether to keep a one-cent sales tax called OLOST, which is due to end December 31, 2027. Keeping it leaves the sales tax at 8%. The county says losing it would mean raising its property tax rate by 6.36 mills, from 9.575 to 15.935, to bring in the same money.</p>
+<p>Voters will decide whether to keep a one-cent sales tax called OLOST, which is due to end December 31, 2027. Keeping it leaves the sales tax at 8%. The county says losing it would mean raising its property tax rate by 6.36 mills, from 9.575 to 15.935, to bring in the same money. <a href="elections.html">Voting dates and deadlines</a></p>
 <p class="quiet">Sources: <a href="https://www.maconbibb.us/commission-calls-for-olost-renewal-referendum/">Macon-Bibb County</a>, <a href="https://macon-newsroom.com/29622/news/2027-preview-pt-2-garbage-bills-boosting-business-mall-changes-hands-tax-votes-crosswalks-napier-heights-revival/">The Macon Newsroom</a></p></section>
 <section class="tax"><h2>Sales tax</h2>
 <p><strong class="figure" data-figure="sales-total">8%</strong> on most purchases</p>
@@ -116,6 +117,44 @@ PAGES = {
 <dt>Insurance</dt><dd><strong>1%</strong> of life, accident and sickness premiums, and <strong>2.5%</strong> of most others. Insurance companies pay it. <a href="https://library.municode.com/ga/Macon-Bibb_County/codes/code_of_ordinances?nodeId=PTIIICOOR_CH26TARE_ARTVLIFETAINCOPR">County code</a></dd></dl></section>
 <section class="tax"><h2>What isn't here</h2>
 <p>This page doesn't list fees such as trash pickup and alcohol licenses, state and federal income taxes, or some smaller business taxes, such as those on banks. We didn't find a rate for mixed drinks in the county code's alcohol tax section.</p></section>""", []),
+ "elections": ("Local elections", "Dates of local elections in Macon-Bibb County, Georgia, with registration deadlines and early voting.", """
+<h1>Local elections</h1>
+<p class="lead">When Macon-Bibb votes next, what's being decided, and the deadlines to take part.</p>
+<p class="quiet">Dates checked January 1, 2027. This page is updated by hand, so confirm with the <a href="https://www.maconbibb.us/board-of-elections/">Board of Elections</a> before you go.</p>
+<section class="tax vote"><h2>March 16, 2027: sales tax vote</h2>
+<p>Voters will decide whether to keep OLOST, a one-cent local sales tax, for five more years. It helps pay for county services and lower property taxes. <a href="taxes.html">What the result would mean for taxes</a></p>
+<table class="dates"><thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr data-day="2027-02-16"><th scope="row"><time datetime="2027-02-16" data-key="register">Tuesday, February 16</time></th><td>Last day to register to vote or update your address</td></tr>
+<tr data-day="2027-02-22"><th scope="row"><time datetime="2027-02-22" data-key="early-start">Monday, February 22</time></th><td>Early voting is expected to start</td></tr>
+<tr data-day="2027-03-05"><th scope="row"><time datetime="2027-03-05" data-key="absentee">Friday, March 5</time></th><td>Expected last day to ask for an absentee ballot</td></tr>
+<tr data-day="2027-03-12"><th scope="row"><time datetime="2027-03-12" data-key="early-end">Friday, March 12</time></th><td>Early voting is expected to end</td></tr>
+<tr data-day="2027-03-16"><th scope="row"><time datetime="2027-03-16" data-key="election">Tuesday, March 16</time></th><td><strong>Election day.</strong> Polls are open 7 a.m. to 7 p.m.</td></tr>
+</tbody></table>
+<p>“Expected” dates come from Georgia's election rules. The county hadn't posted its early voting schedule when we checked.</p>
+<p class="quiet">Sources: <a href="https://www.maconbibb.us/wp-content/uploads/2026/12/AGENDA-DECEMBER-17-2026.pdf">Board of Elections agenda</a>, <a href="https://www.vote411.org/upcoming/33/events">League of Women Voters deadlines</a>, <a href="https://www.vote411.org/georgia">Georgia voting rules</a>, <a href="meetings.html#2026-11-03">commission vote</a></p></section>
+<section class="tax"><h2>Where to vote</h2>
+<p><strong>On election day,</strong> vote at your assigned polling place. Look it up on the state's <a href="https://mvp.sos.ga.gov">My Voter Page</a>, where you can also check your registration.</p>
+<p><strong>During early voting,</strong> you can use any early voting site in the county. In 2026 these were the Board of Elections office at the Macon Mall, the Elaine Lucas Senior Center and Theron Ussery Park. A fourth site, in south Bibb, was approved for 2027.</p>
+<p><strong>Questions?</strong> Call the Board of Elections at <a href="tel:+14786216622">478-621-6622</a>, or visit 3661 Eisenhower Parkway, Suite MB101.</p>
+<p class="quiet">Sources: <a href="https://www.maconbibb.us/board-of-elections/contact-us/">Board of Elections</a>, <a href="https://maconchamber.com/2026/08/25/bibb-elections-board-2027/">new early voting site</a></p></section>
+<section class="tax"><h2>Later in 2027</h2>
+<p>We found no regular elections for local office due in 2027. Special elections could still be called to fill an empty seat or ask voters a question. If one is, these are the remaining dates:</p>
+<table class="dates"><thead><tr><th scope="col">Possible date</th><th scope="col">Register by</th></tr></thead><tbody>
+<tr data-day="2027-06-15"><th scope="row"><time datetime="2027-06-15">Tuesday, June 15</time></th><td>May 17</td></tr>
+<tr data-day="2027-09-21"><th scope="row"><time datetime="2027-09-21">Tuesday, September 21</time></th><td>August 23</td></tr>
+<tr data-day="2027-11-02"><th scope="row"><time datetime="2027-11-02">Tuesday, November 2</time></th><td>October 4</td></tr>
+</tbody></table>
+<p>The mayor has also proposed a separate one-cent tax called LIFT. State lawmakers would have to allow a vote on it first, so it has no date.</p>
+<p class="quiet">Sources: <a href="https://www.cobbcounty.gov/elections/voting/elections-calendar">2027 dates, as listed by Cobb County</a>, <a href="https://macon-newsroom.com/29622/news/2027-preview-pt-2-garbage-bills-boosting-business-mall-changes-hands-tax-votes-crosswalks-napier-heights-revival/">LIFT proposal (The Macon Newsroom)</a></p></section>
+<section class="tax"><h2>2028: mayor, commission and more</h2>
+<table class="dates"><thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr data-day="2028-05-23"><th scope="row"><time datetime="2028-05-23" data-key="may-2028">Tuesday, May 23, 2028</time></th><td>Expected date of the primary and local nonpartisan elections</td></tr>
+<tr data-day="2028-11-07"><th scope="row"><time datetime="2028-11-07" data-key="november-2028">Tuesday, November 7, 2028</time></th><td>General election, including president</td></tr>
+</tbody></table>
+<p>Many local races are settled in May, not November. In 2024, the races for mayor, commission, sheriff and school board were all on the May ballot.</p>
+<h3>Terms ending in December 2028</h3>
+<ul class="points"><li>Mayor and all nine commission seats</li><li>Sheriff, tax commissioner, coroner and solicitor-general</li><li>School board districts 1 through 6</li><li>Macon Water Authority districts 2 and 3</li></ul>
+<p class="quiet">Sources: <a href="https://my.lwv.org/sites/default/files/lwvgovernmentdirectory25-27_websml.pdf">League of Women Voters directory</a>, <a href="https://law.onecle.com/georgia/title-21/21-2-150.html">state primary date rule</a>, <a href="https://www.gpb.org/news/2024/05/14/mayor-sheriff-here-are-all-the-contested-races-in-macon-bibb-county-for-the-may">2024 ballot (GPB)</a></p></section>""", []),
  "about": ("About the data", "Where the information on this site comes from, and what is missing.", """
 <h1>About the data</h1>
 <div class="prose">
@@ -133,10 +172,12 @@ PAGES = {
 <p>Crash records come from the <a href="https://gdot.aashtowaresafety.net/crash-data-dashboard">Georgia Department of Transportation's crash dashboard</a>. They cover crashes reported by law enforcement, and locations are approximate.</p>
 <h2>Taxes</h2>
 <p>Rates on the <a href="taxes.html">Taxes page</a> were collected by hand from county and state documents and local news reports, each linked there. They were last checked January 1, 2027.</p>
+<h2>Elections</h2>
+<p>Dates on the <a href="elections.html">Elections page</a> were collected by hand from the Board of Elections, state election rules and the League of Women Voters. They were last checked January 1, 2027.</p>
 <p class="quiet">Macon Daybook is an independent project. It isn't run by Macon-Bibb County or any news outlet listed here.</p>
 </div>""", ["about"]),
 }
-NAV = [("index", "Today"), ("meetings", "Meetings"), ("contracts", "Contracts"), ("crashes", "Crashes"), ("taxes", "Taxes"), ("about", "About")]
+NAV = [("index", "Today"), ("meetings", "Meetings"), ("contracts", "Contracts"), ("crashes", "Crashes"), ("taxes", "Taxes"), ("elections", "Elections"), ("about", "About")]
 LEAFLET = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">',
            '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>')
 
