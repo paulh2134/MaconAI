@@ -117,9 +117,9 @@ PAGES = {
 <dt>Insurance</dt><dd><strong>1%</strong> of life, accident and sickness premiums, and <strong>2.5%</strong> of most others. Insurance companies pay it. <a href="https://library.municode.com/ga/Macon-Bibb_County/codes/code_of_ordinances?nodeId=PTIIICOOR_CH26TARE_ARTVLIFETAINCOPR">County code</a></dd></dl></section>
 <section class="tax"><h2>What isn't here</h2>
 <p>This page doesn't list fees such as trash pickup and alcohol licenses, state and federal income taxes, or some smaller business taxes, such as those on banks. We didn't find a rate for mixed drinks in the county code's alcohol tax section.</p></section>""", []),
- "elections": ("Local elections", "Dates of local elections in Macon-Bibb County, Georgia, with registration deadlines and early voting.", """
+ "elections": ("Local elections", "Local election dates for every office in Macon-Bibb County, Georgia, with registration deadlines and early voting.", """
 <h1>Local elections</h1>
-<p class="lead">When Macon-Bibb votes next, what's being decided, and the deadlines to take part.</p>
+<p class="lead">When Macon-Bibb votes next, the deadlines to take part, and when each local office is up for election.</p>
 <p class="quiet">Dates checked January 1, 2027. This page is updated by hand, so confirm with the <a href="https://www.maconbibb.us/board-of-elections/">Board of Elections</a> before you go.</p>
 <section class="tax vote"><h2>March 16, 2027: sales tax vote</h2>
 <p>Voters will decide whether to keep OLOST, a one-cent local sales tax, for five more years. It helps pay for county services and lower property taxes. <a href="taxes.html">What the result would mean for taxes</a></p>
@@ -132,29 +132,57 @@ PAGES = {
 </tbody></table>
 <p>“Expected” dates come from Georgia's election rules. The county hadn't posted its early voting schedule when we checked.</p>
 <p class="quiet">Sources: <a href="https://www.maconbibb.us/wp-content/uploads/2026/12/AGENDA-DECEMBER-17-2026.pdf">Board of Elections agenda</a>, <a href="https://www.vote411.org/upcoming/33/events">League of Women Voters deadlines</a>, <a href="https://www.vote411.org/georgia">Georgia voting rules</a>, <a href="meetings.html#2026-11-03">commission vote</a></p></section>
+<section class="tax"><h2>When each local office is next elected</h2>
+<p>No local office is due for a regular election in 2027. These are the expected dates for each one, based on four-year terms and Georgia's election rules. The state hasn't published its 2028 or 2030 calendar yet.</p>
+<p>Some offices are decided in May. For offices that run by party, May is the primary and November is the final vote.</p>
+<h3>County government</h3>
+<table class="dates"><thead><tr><th scope="col">Office</th><th scope="col">Next election day</th></tr></thead><tbody>
+<tr data-office data-day="2028-05-23"><th scope="row">Mayor</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2028-05-23"><th scope="row">Commission, districts 1 through 9</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2028-11-07"><th scope="row">Sheriff</th><td>Primary: <time datetime="2028-05-23">Tuesday, May 23, 2028</time><br>Final vote: <time datetime="2028-11-07">Tuesday, November 7, 2028</time></td></tr>
+<tr data-office data-day="2028-11-07"><th scope="row">Tax commissioner</th><td>Primary: <time datetime="2028-05-23">Tuesday, May 23, 2028</time><br>Final vote: <time datetime="2028-11-07">Tuesday, November 7, 2028</time></td></tr>
+<tr data-office data-day="2028-05-23"><th scope="row">Coroner</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+</tbody></table>
+<h3>Schools and water</h3>
+<table class="dates"><thead><tr><th scope="col">Office</th><th scope="col">Next election day</th></tr></thead><tbody>
+<tr data-office data-day="2028-05-23"><th scope="row">School board, districts 1 through 6</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2030-05-21"><th scope="row">School board, at-large posts 7 and 8</th><td><time datetime="2030-05-21">Tuesday, May 21, 2030</time></td></tr>
+<tr data-office data-day="2028-05-23"><th scope="row">Water authority, districts 2 and 3</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2030-05-21"><th scope="row">Water authority, chair and districts 1 and 4</th><td><time datetime="2030-05-21">Tuesday, May 21, 2030</time></td></tr>
+</tbody></table>
+<h3>Courts</h3>
+<table class="dates"><thead><tr><th scope="col">Office</th><th scope="col">Next election day</th></tr></thead><tbody>
+<tr data-office data-day="2028-11-07"><th scope="row">District attorney</th><td>Primary: <time datetime="2028-05-23">Tuesday, May 23, 2028</time><br>Final vote: <time datetime="2028-11-07">Tuesday, November 7, 2028</time></td></tr>
+<tr data-office data-day="2028-11-07"><th scope="row">Solicitor-general</th><td>Primary: <time datetime="2028-05-23">Tuesday, May 23, 2028</time><br>Final vote: <time datetime="2028-11-07">Tuesday, November 7, 2028</time></td></tr>
+<tr data-office data-day="2028-11-07"><th scope="row">Clerk of Superior Court</th><td>Primary: <time datetime="2028-05-23">Tuesday, May 23, 2028</time><br>Final vote: <time datetime="2028-11-07">Tuesday, November 7, 2028</time></td></tr>
+<tr data-office data-day="2028-05-23"><th scope="row">Probate Court judge</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2028-05-23"><th scope="row">Superior Court, Monroe seat</th><td><time datetime="2028-05-23">Tuesday, May 23, 2028</time></td></tr>
+<tr data-office data-day="2030-05-21"><th scope="row">Superior Court, Marsh, Mincey, Raymond and Smith seats</th><td><time datetime="2030-05-21">Tuesday, May 21, 2030</time></td></tr>
+<tr data-office data-day="2030-05-21"><th scope="row">State Court, both judges</th><td><time datetime="2030-05-21">Tuesday, May 21, 2030</time></td></tr>
+<tr data-office data-day="2030-05-21"><th scope="row">Civil and Magistrate Court judge</th><td><time datetime="2030-05-21">Tuesday, May 21, 2030</time></td></tr>
+</tbody></table>
+<h3>If no one wins a majority</h3>
+<table class="dates"><thead><tr><th scope="col">Election</th><th scope="col">Expected runoff</th></tr></thead><tbody>
+<tr data-day="2028-06-20"><th scope="row"><time datetime="2028-05-23" data-key="may-2028">Tuesday, May 23, 2028</time></th><td><time datetime="2028-06-20" data-key="may-runoff-2028">Tuesday, June 20, 2028</time></td></tr>
+<tr data-day="2028-12-05"><th scope="row"><time datetime="2028-11-07" data-key="november-2028">Tuesday, November 7, 2028</time></th><td><time datetime="2028-12-05">Tuesday, December 5, 2028</time></td></tr>
+<tr data-day="2030-06-18"><th scope="row"><time datetime="2030-05-21" data-key="may-2030">Tuesday, May 21, 2030</time></th><td><time datetime="2030-06-18" data-key="may-runoff-2030">Tuesday, June 18, 2030</time></td></tr>
+</tbody></table>
+<p>An office can come up sooner if someone leaves early. Macon's state lawmakers and U.S. House members are elected every two years, next on the May and November 2028 dates. We couldn't confirm when the soil and water conservation supervisor is next elected.</p>
+<p class="quiet">Sources: county ballots for <a href="https://www.maconbibb.us/wp-content/uploads/2024/04/2024-05-21-Non-partisan-General-Composite-Sample-Ballot-4-23-update-2.pdf">May 2024</a>, <a href="https://www.maconbibb.us/wp-content/uploads/2025/11/Official-and-Complete-Summary-Report-Nov-5-2024-General-Election.pdf">November 2024</a> and <a href="https://www.maconbibb.us/wp-content/uploads/2026/04/2026NP-General-Sample-ballot.pdf">May 2026</a>; <a href="https://www.maconbibb.us/wp-content/uploads/2026/01/AsPdf2026-ELECTIONS-LIST-OF-RACES-ON-THE-BALLOT-CALENDAR-revisedxlsx.pdf">county list of 2026 races</a>; <a href="https://law.onecle.com/georgia/title-21/21-2-150.html">state primary date rule</a>; <a href="https://my.lwv.org/sites/default/files/lwvgovernmentdirectory25-27_websml.pdf">League of Women Voters directory</a></p></section>
 <section class="tax"><h2>Where to vote</h2>
 <p><strong>On election day,</strong> vote at your assigned polling place. Look it up on the state's <a href="https://mvp.sos.ga.gov">My Voter Page</a>, where you can also check your registration.</p>
 <p><strong>During early voting,</strong> you can use any early voting site in the county. In 2026 these were the Board of Elections office at the Macon Mall, the Elaine Lucas Senior Center and Theron Ussery Park. A fourth site, in south Bibb, was approved for 2027.</p>
 <p><strong>Questions?</strong> Call the Board of Elections at <a href="tel:+14786216622">478-621-6622</a>, or visit 3661 Eisenhower Parkway, Suite MB101.</p>
 <p class="quiet">Sources: <a href="https://www.maconbibb.us/board-of-elections/contact-us/">Board of Elections</a>, <a href="https://maconchamber.com/2026/08/25/bibb-elections-board-2027/">new early voting site</a></p></section>
 <section class="tax"><h2>Later in 2027</h2>
-<p>We found no regular elections for local office due in 2027. Special elections could still be called to fill an empty seat or ask voters a question. If one is, these are the remaining dates:</p>
+<p>Special elections could still be called to fill an empty seat or ask voters a question. If one is, these are the remaining dates:</p>
 <table class="dates"><thead><tr><th scope="col">Possible date</th><th scope="col">Register by</th></tr></thead><tbody>
 <tr data-day="2027-06-15"><th scope="row"><time datetime="2027-06-15">Tuesday, June 15</time></th><td>May 17</td></tr>
 <tr data-day="2027-09-21"><th scope="row"><time datetime="2027-09-21">Tuesday, September 21</time></th><td>August 23</td></tr>
 <tr data-day="2027-11-02"><th scope="row"><time datetime="2027-11-02">Tuesday, November 2</time></th><td>October 4</td></tr>
 </tbody></table>
 <p>The mayor has also proposed a separate one-cent tax called LIFT. State lawmakers would have to allow a vote on it first, so it has no date.</p>
-<p class="quiet">Sources: <a href="https://www.cobbcounty.gov/elections/voting/elections-calendar">2027 dates, as listed by Cobb County</a>, <a href="https://macon-newsroom.com/29622/news/2027-preview-pt-2-garbage-bills-boosting-business-mall-changes-hands-tax-votes-crosswalks-napier-heights-revival/">LIFT proposal (The Macon Newsroom)</a></p></section>
-<section class="tax"><h2>2028: mayor, commission and more</h2>
-<table class="dates"><thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead><tbody>
-<tr data-day="2028-05-23"><th scope="row"><time datetime="2028-05-23" data-key="may-2028">Tuesday, May 23, 2028</time></th><td>Expected date of the primary and local nonpartisan elections</td></tr>
-<tr data-day="2028-11-07"><th scope="row"><time datetime="2028-11-07" data-key="november-2028">Tuesday, November 7, 2028</time></th><td>General election, including president</td></tr>
-</tbody></table>
-<p>Many local races are settled in May, not November. In 2024, the races for mayor, commission, sheriff and school board were all on the May ballot.</p>
-<h3>Terms ending in December 2028</h3>
-<ul class="points"><li>Mayor and all nine commission seats</li><li>Sheriff, tax commissioner, coroner and solicitor-general</li><li>School board districts 1 through 6</li><li>Macon Water Authority districts 2 and 3</li></ul>
-<p class="quiet">Sources: <a href="https://my.lwv.org/sites/default/files/lwvgovernmentdirectory25-27_websml.pdf">League of Women Voters directory</a>, <a href="https://law.onecle.com/georgia/title-21/21-2-150.html">state primary date rule</a>, <a href="https://www.gpb.org/news/2024/05/14/mayor-sheriff-here-are-all-the-contested-races-in-macon-bibb-county-for-the-may">2024 ballot (GPB)</a></p></section>""", []),
+<p class="quiet">Sources: <a href="https://www.cobbcounty.gov/elections/voting/elections-calendar">2027 dates, as listed by Cobb County</a>, <a href="https://macon-newsroom.com/29622/news/2027-preview-pt-2-garbage-bills-boosting-business-mall-changes-hands-tax-votes-crosswalks-napier-heights-revival/">LIFT proposal (The Macon Newsroom)</a></p></section>""", []),
  "about": ("About the data", "Where the information on this site comes from, and what is missing.", """
 <h1>About the data</h1>
 <div class="prose">
@@ -173,7 +201,7 @@ PAGES = {
 <h2>Taxes</h2>
 <p>Rates on the <a href="taxes.html">Taxes page</a> were collected by hand from county and state documents and local news reports, each linked there. They were last checked January 1, 2027.</p>
 <h2>Elections</h2>
-<p>Dates on the <a href="elections.html">Elections page</a> were collected by hand from the Board of Elections, state election rules and the League of Women Voters. They were last checked January 1, 2027.</p>
+<p>Dates on the <a href="elections.html">Elections page</a> were collected by hand from Board of Elections ballots and results, state election rules and the League of Women Voters. They were last checked January 1, 2027.</p>
 <p class="quiet">Macon Daybook is an independent project. It isn't run by Macon-Bibb County or any news outlet listed here.</p>
 </div>""", ["about"]),
 }

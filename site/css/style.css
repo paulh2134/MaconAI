@@ -117,7 +117,7 @@ td{border-bottom:1px solid var(--line);padding:.85rem .8rem .85rem 0;vertical-al
 .tax dl{margin:0}.tax dt{font-weight:700;margin-top:1rem}.tax dd{margin:.15rem 0 0}
 .vote{border-top:3px solid var(--red);margin-top:1.8rem}.vote h2{color:var(--red)}
 
-.dates th:first-child{width:15rem}.tax .points{margin-top:.3rem}.past{color:var(--soft)}.past time{text-decoration:line-through}
+.dates th:first-child{width:15rem}.tax .dates tbody th{white-space:normal}.tax .points{margin-top:.3rem}.past{color:var(--soft)}.past time{text-decoration:line-through}
 
 .prose{max-width:41rem}.prose p{font:400 1.12rem/1.6 var(--serif)}.prose h2{margin:2.2rem 0 .5rem}.prose h2:first-child{margin-top:1rem}.prose table{margin:1rem 0 1.4rem}.prose .quiet{font:400 .9rem/1.5 var(--sans)}
 .empty{font:400 1.15rem/1.5 var(--serif)}
