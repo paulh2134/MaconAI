@@ -61,6 +61,20 @@ class Search(unittest.TestCase):
         self.assertEqual("".join(text for text, _ in parts), ROADS)
         self.assertEqual([text for text, hit in parts if hit], ["Resurfacing", "663,042"])
 
+    def test_typed_amounts_are_read_the_way_people_write_them(self):
+        typed = ["50000", "$50,000", "50k", "$1.5 million", "2M", "$663,042.50", "", "  ", "lots", "-5"]
+        # JSON has no "not a number", so anything unreadable comes back as the word.
+        found = run(f"{json.dumps(typed)}.map(money).map((n) => Number.isNaN(n) ? 'unreadable' : n)")
+        self.assertEqual(found, [50000, 50000, 50000, 1500000, 2000000, 663042.5, None, None, "unreadable", "unreadable"])
+
+    def test_amount_ranges(self):
+        cases = [(50000, 50000, 100000, True), (100000, 50000, 100000, True), (49999, 50000, None, False),
+                 (100001, None, 100000, False), (7, None, None, True), (None, 1, None, False), (None, None, None, True),
+                 (75000, 100000, 50000, True),      # typed the wrong way round
+                 (216779.86, 216780, 216780, True)]  # shown on the page as $216,780
+        found = run("[" + ",".join(f"within({json.dumps(a)}, {json.dumps(b)}, {json.dumps(c)})" for a, b, c, _ in cases) + "]")
+        self.assertEqual(found, [expected for *_, expected in cases])
+
 
 if __name__ == "__main__":
     unittest.main()

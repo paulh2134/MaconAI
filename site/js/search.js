@@ -63,3 +63,19 @@ export function suggest(query, texts) {
   }).join(" ");
   return fixed !== words(query).join(" ") && texts.some((text) => finds(text, fixed)) ? fixed : null;
 }
+
+// A typed amount as a number: "50,000", "$50k", "1.5 million". Empty is null, and anything unreadable is NaN.
+export function money(typed) {
+  const text = typed.toLowerCase().replace(/[$,\s]/g, "");
+  if (!text) return null;
+  const [, digits, size] = text.match(/^(\d+\.?\d*|\.\d+)(k|thousand|m|million)?$/) ?? [];
+  return digits ? Number(digits) * (!size ? 1 : size === "k" || size === "thousand" ? 1e3 : 1e6) : NaN;
+}
+
+// True when an amount is in the range, in whole dollars as the page shows them. A missing limit is null.
+export function within(amount, low, high) {
+  if (low === null && high === null) return true;
+  if (amount === null) return false;
+  if (low !== null && high !== null && low > high) [low, high] = [high, low];
+  return (low === null || Math.round(amount) >= low) && (high === null || Math.round(amount) <= high);
+}

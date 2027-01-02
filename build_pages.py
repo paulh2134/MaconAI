@@ -38,8 +38,13 @@ PAGES = {
 <p class="lead">Contracts, grants and purchase orders that went before the commission since August 2025.</p>
 <form class="finder" id="finder" role="search">
  <label for="q">Search contracts</label>
- <div><input type="search" id="q" name="q" placeholder="Company, project or amount" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></div>
+ <div><input type="search" id="q" name="q" placeholder="Company or project" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></div>
  <p class="quiet">Try <button type="button" class="link">paving</button>, <button type="button" class="link">trash</button>, <button type="button" class="link">parks</button>, <button type="button" class="link">software</button> or <button type="button" class="link">legal</button></p>
+ <fieldset><legend>Search by amount</legend>
+  <label><span>At least</span><input type="text" id="min" name="min" inputmode="decimal" placeholder="No minimum" autocomplete="off"></label>
+  <label><span>At most</span><input type="text" id="max" name="max" inputmode="decimal" placeholder="No maximum" autocomplete="off"></label>
+  <button type="submit">Search</button>
+ </fieldset>
 </form>
 <div class="controls">
  <label><span>Who</span><select id="type"><option value="company">Private companies</option><option value="nonprofit">Nonprofits and grants</option><option value="government">Government agencies</option><option value="">Everyone</option></select></label>
@@ -51,7 +56,7 @@ PAGES = {
 <section class="notes"><h2>Reading this list</h2>
 <ul><li><strong>It isn't every contract.</strong> Purchases that never go to a commission vote don't appear here.</li>
 <li><strong>“Not confirmed” doesn't mean rejected.</strong> It means the minutes couldn't be read by computer, aren't posted yet, or show a different amount.</li>
-<li><strong>Amounts can't be added up.</strong> Some are monthly, some are upper limits, and some are changes to earlier contracts.</li></ul></section>""", ["contracts"]),
+<li><strong>Amounts can't be added up.</strong> Some are monthly, some are upper limits, and some are changes to earlier contracts. The amount search uses each figure as written, so $3,150 a month counts as $3,150.</li></ul></section>""", ["contracts"]),
  "crashes": ("Crashes", "Where car crashes happen in Macon-Bibb County, and how many.", """
 <h1>Car crashes</h1>
 <p class="lead">State records for Bibb County from January 1, 2021 through December 31, 2025. The state has not published 2026 yet.</p>
